@@ -40,6 +40,12 @@ Then read the SKILL.md at the path below and follow it. Resolve its relative pat
 | Scrape/crawl sites, incl. anti-bot and JS pages (`pip install scrapling`) | scrapling | D4Vinci/Scrapling | bb223f2f5fc8f743772751a5ce283ef7851ca6be | agent-skill/Scrapling-Skill/SKILL.md |
 | Map this repo (code, docs, PDFs) into a knowledge graph and query it instead of grepping (`uv tool install graphifyy` or `pip install graphifyy`) | graphify | Graphify-Labs/graphify | 0f22ae762e3e3d0b689fc7ad2b8192740628413b | graphify/skill.md |
 | Reverse-engineer an app, binary, API or protocol | rea | morluto/rea | 3403338ea05d231fc1b8d45c80d74e026d266a3f | .agents/skills/reverse-engineer-anything/SKILL.md |
+| Animated reel 9:16: minimal black-and-white line art, a dot climbing steps (money/habit/compounding explainers) | minimalistic-graphics | artemnovitckii/claude-animation-skills | 86f70106c9aeae1334184467da5776c533ada3bc | skills/minimalistic-graphics/SKILL.md |
+| Animated reel 9:16: numbers to a self-building chart (growth, income, comparisons; NOT trading charts) | graph | artemnovitckii/claude-animation-skills | 86f70106c9aeae1334184467da5776c533ada3bc | skills/graph/SKILL.md |
+| Animated reel: a product pulled apart piece by piece with labels | breakdown | artemnovitckii/claude-animation-skills | 86f70106c9aeae1334184467da5776c533ada3bc | skills/breakdown/SKILL.md |
+| Animated reel: 3D cartoon "what if" explainer (three.js, captions on voiceover) | zach-d-films | artemnovitckii/claude-animation-skills | 86f70106c9aeae1334184467da5776c533ada3bc | skills/zach-d-films/SKILL.md |
+| Animated reel: stick-figure explainer with captions and code-made sound | stick-figure | artemnovitckii/claude-animation-skills | 86f70106c9aeae1334184467da5776c533ada3bc | skills/stick-figure/SKILL.md |
+| Animated reel: flat Kurzgesagt-like science/money explainer | kurzgesagt | artemnovitckii/claude-animation-skills | 86f70106c9aeae1334184467da5776c533ada3bc | skills/kurzgesagt/SKILL.md |
 
 ## Notes
 - This repo's own rules win over any skill (e.g. ai-team-platform UI rulebook and tokens.css;
@@ -49,3 +55,4 @@ Then read the SKILL.md at the path below and follow it. Resolve its relative pat
 - Installed separately at account level, not part of this pack: ponytail (+review, audit),
   humanizer, caveman.
 - Licenses: MIT (most), Apache-2.0 (impeccable, graphify), BSD-3 (scrapling).
+- Animation skills (claude-animation-skills): fetch the whole repo, the skills use its kit/ folder. First run `bash kit/setup.sh` (npm, Playwright Chromium, GSAP; needs ffmpeg, Node 18+, Python 3.9+). Output is an mp4 in the scratchpad: copy it to /mnt/project-files/ for Arut. Voiceover: ElevenLabs connector, or `kit/setup.sh --voice` (Kokoro, ~1 GB). Texts in Russian for Arut.
