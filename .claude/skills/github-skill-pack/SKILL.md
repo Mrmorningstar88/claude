@@ -1,12 +1,13 @@
 ---
 name: github-skill-pack
-description: Use when a task needs UI/design polish or audit, a non-generic site design, diagrams, design extraction from a URL, last-30-days trend research, web scraping, a knowledge graph of a codebase, reverse-engineering an app, or animation/video (Remotion skills, animated reels, Manim, Lottie, Motion Canvas, GSAP-like JS tweening, GIF export). Loads the matching open-source skill from GitHub at a pinned commit.
+description: Use when a task needs UI/design polish or audit, a non-generic site design, diagrams, design extraction from a URL, last-30-days trend research, web scraping, a knowledge graph of a codebase, reverse-engineering an app, animation/video (Remotion skills, animated reels, Manim, Lottie, Motion Canvas, JS tweening, GIF export), or a free web tool (papers/books APIs, web archive, breach check, image/PDF/dev sites). Loads the matching open-source skill from GitHub at a pinned commit.
 ---
 
 # GitHub skill pack (open-source Claude skills, pinned)
 
 Source: Instagram posts with "10 GitHub repos worth adding to Claude" (2026-11-13 and 2026-11-22),
-reel DgV7RGINDNg (animation skills, 2026-11-30), X post by @Ethanm876 "open-source animation repos for AI agents" (2026-12-14).
+reel DgV7RGINDNg (animation skills, 2026-11-30), X post by @Ethanm876 "open-source animation repos for AI agents" (2026-12-14),
+X post by @ZenAI_Lab7 "50 websites" (2026-12-14).
 These skills are multi-file (scripts, references), so they are loaded on demand from GitHub at a
 pinned commit instead of being copied into every repo.
 
@@ -81,6 +82,27 @@ None of the npm packages has an install hook (checked 2026-12-14). All MIT excep
 
 Pick: reel with captions -> Remotion (+ claude-animation-skills styles); math/chart explainer -> Manim
 or Motion Canvas; site UI -> Motion; designer-made animation -> Lottie; GIF -> gifenc.
+
+## Free web tools (X post @ZenAI_Lab7, 2026-12-14)
+Websites, not skills: nothing to install. "API" = an agent can call it from a cloud session
+(checked 2026-12-14). The rest are browser tools: use them through the built-in browser only
+when a task needs them, or tell Arut the link.
+
+| Need | Agent-usable (API) | Browser only |
+|---|---|---|
+| Papers, books, research | openlibrary.org (`/search.json?q=`), doaj.org (`/api/search/articles/<q>`), api.semanticscholar.org (keyless, rate-limited, 429 often), api.unpaywall.org (needs a real `email=` param), gutenberg.org | openstax.org, openculture.com, elicit.com (was elicit.org), consensus.app, connectedpapers.com, scispace.com |
+| Archive / save a page | archive.org (`/wayback/available?url=`, `web.archive.org/save/<url>`) | archive.ph |
+| Security checks | api.pwnedpasswords.com (`/range/<first 5 of SHA1>`, keyless, k-anonymity); haveibeenpwned.com email lookup and virustotal.com need keys | |
+| Math / facts | wolframalpha.com (needs AppID) | |
+| Images, mockups | | photopea.com, squoosh.app, remove.bg, cleanup.pictures, unscreen.com, shots.so, smartmockups.com, tineye.com |
+| Code images & dev tools | | carbon.now.sh, ray.so, regex101.com, codebeautify.org, jsonformatter.org, explainshell.com, phind.com (blocks bots) |
+| Find things | | alternativeto.net, justwatch.com, similarsites.com, tunefind.com, downdetector.com |
+| Music / focus sounds | | radio.garden, everynoise.com, musicforprogramming.net, mynoise.net, coffitivity.com |
+| Other | | summarize.tech (was down 2026-12-14), raindrop.io, fast.com, smallpdf.com, ilovepdf.com |
+
+Not for agents: temp-mail.org, 10minutemail.com, privnote.com, file.io (throwaway mail, self-destructing
+notes, anonymous uploads). Never use them to sign up for services, dodge limits or send Arut's data.
+For PDFs prefer local tools (pdf skill) over uploading files to smallpdf/ilovepdf.
 
 ## Notes
 - This repo's own rules win over any skill (e.g. ai-team-platform UI rulebook and tokens.css;
