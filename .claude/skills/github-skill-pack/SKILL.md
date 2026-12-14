@@ -1,11 +1,12 @@
 ---
 name: github-skill-pack
-description: Use when a task needs UI/design polish or audit, a non-generic site design, diagrams, design extraction from a URL, last-30-days trend research, web scraping, a knowledge graph of a codebase, or reverse-engineering an app. Loads the matching open-source skill from GitHub at a pinned commit.
+description: Use when a task needs UI/design polish or audit, a non-generic site design, diagrams, design extraction from a URL, last-30-days trend research, web scraping, a knowledge graph of a codebase, reverse-engineering an app, or animation/video (Remotion skills, animated reels, Manim, Lottie, Motion Canvas, GSAP-like JS tweening, GIF export). Loads the matching open-source skill from GitHub at a pinned commit.
 ---
 
 # GitHub skill pack (open-source Claude skills, pinned)
 
-Source: Instagram posts with "10 GitHub repos worth adding to Claude" (2026-11-13 and 2026-11-22).
+Source: Instagram posts with "10 GitHub repos worth adding to Claude" (2026-11-13 and 2026-11-22),
+reel DgV7RGINDNg (animation skills, 2026-11-30), X post by @Ethanm876 "open-source animation repos for AI agents" (2026-12-14).
 These skills are multi-file (scripts, references), so they are loaded on demand from GitHub at a
 pinned commit instead of being copied into every repo.
 
@@ -46,6 +47,40 @@ Then read the SKILL.md at the path below and follow it. Resolve its relative pat
 | Animated reel: 3D cartoon "what if" explainer (three.js, captions on voiceover) | zach-d-films | artemnovitckii/claude-animation-skills | 86f70106c9aeae1334184467da5776c533ada3bc | skills/zach-d-films/SKILL.md |
 | Animated reel: stick-figure explainer with captions and code-made sound | stick-figure | artemnovitckii/claude-animation-skills | 86f70106c9aeae1334184467da5776c533ada3bc | skills/stick-figure/SKILL.md |
 | Animated reel: flat Kurzgesagt-like science/money explainer | kurzgesagt | artemnovitckii/claude-animation-skills | 86f70106c9aeae1334184467da5776c533ada3bc | skills/kurzgesagt/SKILL.md |
+| Any Remotion video work (router: picks the right sub-skill below) | remotion-best-practices | remotion-dev/skills | 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a | skills/remotion-best-practices/SKILL.md |
+| New Remotion project / composition | remotion-create | remotion-dev/skills | 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a | skills/remotion-create/SKILL.md |
+| Remotion animation, effects, audio, fonts, 3D, Lottie, GIFs in markup | remotion-markup | remotion-dev/skills | 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a | skills/remotion-markup/SKILL.md |
+| Word-by-word captions: transcribe, import SRT, animate | remotion-captions | remotion-dev/skills | 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a | skills/remotion-captions/SKILL.md |
+| Animated map / route / 3D flyover (MapLibre free; Mapbox, MapTiler, Cesium need keys) | remotion-maps | remotion-dev/skills | 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a | skills/remotion-maps/SKILL.md |
+| Render a Remotion video or still (mp4, png, OTIO timeline) | remotion-render | remotion-dev/skills | 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a | skills/remotion-render/SKILL.md |
+| Ready-made Remotion components (titles, backgrounds, charts, caption styles) | remotion-elements | remotion-dev/skills | 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a | skills/remotion-elements/SKILL.md |
+| Look up current Remotion docs | remotion-docs | remotion-dev/skills | 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a | skills/remotion-docs/SKILL.md |
+
+## Animation libraries (not skills: use as dependencies)
+From the same X post. These are code libraries with no SKILL.md. Use them when a task needs them,
+install the pinned version in a scratch project (`npm i --ignore-scripts <pkg>@<version>` or
+`pip install <pkg>==<version>`), and read the repo at the pinned commit for docs/examples.
+None of the npm packages has an install hook (checked 2026-12-14). All MIT except Blender (GPL).
+
+| Use it for | repo | sha | package@version |
+|---|---|---|---|
+| Video in React, code-made reels (default video engine; skills above) | remotion-dev/remotion | see remotion-dev/skills | remotion@4.0.550 |
+| Code-driven explainer animation with a timeline editor (TypeScript, generators) | motion-canvas/motion-canvas | 7b91435c301d530351dcf5ebb91dd139c002e405 | @motion-canvas/core@3.17.2 |
+| Math / chart / formula explainer animation in Python (3Blue1Brown style); needs ffmpeg, cairo, pango, LaTeX for formulas | ManimCommunity/manim | 637c86fd63af247eee6adde55fb9280a8e2ac422 | manim==0.22.1 (pip) |
+| UI and web animation in React/JS (springs, layout, scroll) | motiondivision/motion | 9d1c2fb5098b6f3e21da411954164d2df16d1bd6 | motion@15.0.2 |
+| Timeline tweening of CSS/SVG/DOM/JS objects, staggers, SVG morph | juliangarnier/anime | bfe397900d3a6309f39c82213e82b86d54a9b0bb | animejs@5.0.1 |
+| Play After Effects animations exported as Lottie JSON | airbnb/lottie-web | bede03d25d232826e0c9dca1733d542d8a7754fb | lottie-web@5.13.0 |
+| 2D vector drawing that renders to SVG, Canvas or WebGL | jonobr1/two.js | 47dc4f43974fc439a5f74bb800362a17bd5779e4 | two.js@0.8.26 |
+| Interactive 2D canvas scenes (drag, shapes, export frames) | konvajs/konva | b836e3c6a0cdda3995e67a6f8a3acf62213e270b | konva@10.14.0 |
+| Tiny tweening engine (numbers, easing, promises) | jeremyckahn/shifty | cfef1157a8f9278e7ca4d4e5723c53faad8ed31e | shifty@3.0.9 |
+| Classic JS tween engine (CreateJS family, beta on npm) | CreateJS/TweenJS | 6df2b9ce7e68d3d824cc490b67cab2bc3204810a | @createjs/tweenjs@2.0.0-beta.4 |
+| Smooth interpolated values for simple number animation (very small) | franciscop/ola | b269059c570405421acfcc55c84b3347cbeb0674 | ola@1.2.2 |
+| 3D scenes as HTML custom elements (WebGL, alpha version) | lume/lume | 6336e365f1c02af6316017bcd6d7f79bd2efe13b | lume@0.3.0-alpha.46 |
+| Fast GIF encoder in JS (export an animation as GIF) | mattdesl/gifenc | 27db5b982dba701ca440b55ea36fad3999040973 | gifenc@1.0.3 |
+| Full 3D modelling/animation app, scriptable in Python (`blender -b -P script.py`); huge, install only when 3D render is truly needed | blender/blender | a3e0a18348e25559e61362a19b309c05d8d86868 | Blender LTS binary (GPL) |
+
+Pick: reel with captions -> Remotion (+ claude-animation-skills styles); math/chart explainer -> Manim
+or Motion Canvas; site UI -> Motion; designer-made animation -> Lottie; GIF -> gifenc.
 
 ## Notes
 - This repo's own rules win over any skill (e.g. ai-team-platform UI rulebook and tokens.css;
@@ -54,5 +89,8 @@ Then read the SKILL.md at the path below and follow it. Resolve its relative pat
 - Graphify output (graphify-out/) is a local artifact: don't commit it unless Arut asks.
 - Installed separately at account level, not part of this pack: ponytail (+review, audit),
   humanizer, caveman.
-- Licenses: MIT (most), Apache-2.0 (impeccable, graphify), BSD-3 (scrapling).
+- Licenses: MIT (most), Apache-2.0 (impeccable, graphify), BSD-3 (scrapling), GPL (Blender).
+- Remotion: free for individuals and companies up to 3 people; bigger teams need a paid license.
+  remotion-dev/skills has no LICENSE file (docs-style instructions). Never use the remotion-license
+  skill to buy anything; ask Arut first. remotion-studio/saas/upgrade sub-skills exist too.
 - Animation skills (claude-animation-skills): fetch the whole repo, the skills use its kit/ folder. First run `bash kit/setup.sh` (npm, Playwright Chromium, GSAP; needs ffmpeg, Node 18+, Python 3.9+). Output is an mp4 in the scratchpad: copy it to /mnt/project-files/ for Arut. Voiceover: ElevenLabs connector, or `kit/setup.sh --voice` (Kokoro, ~1 GB). Texts in Russian for Arut.
