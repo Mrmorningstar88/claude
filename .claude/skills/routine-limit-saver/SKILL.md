@@ -54,6 +54,28 @@ Be honest about the trade-offs:
 - Scheduled cloud Claude sessions always run on Claude. The only way to save their limit is
   to run them less often or move the work out of them.
 
+## Lessons from a real migration
+
+- **Free quota is per project, not per key.** Two keys from the same Google project share one
+  daily limit. Other bots on that project eat it too: count every job that uses it before you
+  promise "free". Log the provider's quota id on every 429 so you can see which limit hit.
+- **Batch calls.** Free daily caps count requests. One call that judges 12 items beats 12 calls.
+- **Order models by headroom:** newest flash → flash-lite models (each model has its own daily
+  quota) → open models on the same key (Gemma) → a second provider. Gemma has no JSON mode or
+  system instruction: put the instruction in the prompt and parse JSON from the text. Do not
+  let the weakest fallback approve facts or pictures.
+- **Check the fallback actually works.** A Cloudflare API token can deploy Workers but still
+  return 401 on Workers AI if it lacks that permission. Run a one-off probe job that calls each
+  route and prints only status codes, never keys.
+- **Scrape with curl, not a bare HTTP library:** some shops answer a plain library request with
+  a bot-check page and curl with real results. Pages built with Next.js or Shopify often embed
+  the whole catalog as JSON: parse that instead of paging through HTML.
+- **Never mark an item "seen" when its check failed** (network error, captcha, the model
+  skipped it). Keep it for the next run, or a good find is lost for good.
+- **GitHub Actions gotcha:** an unset repo variable is `null`, and `null == '0'` is true in
+  expressions. Write `(vars.X || 'on') != '0'`, and check the job log shows the value you expect.
+- Switch the old task off only after one successful live run of the new one.
+
 ## 4. Roll out safely
 
 1. Start with zero-risk wins: fix cron/prompt mismatches, cut hourly polling to the few
