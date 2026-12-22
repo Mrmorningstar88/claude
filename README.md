@@ -154,3 +154,20 @@ Only run one copy at a time: Telegram delivers each update to one reader.
 ```bash
 pip install pytest && python -m pytest -q
 ```
+
+## Claude Code skills in this repo
+
+Free to use. Copy a folder from `.claude/skills/` into your own project's `.claude/skills/`
+(or `~/.claude/skills/` for all projects) and Claude Code picks it up.
+
+- **routine-limit-saver**: Claude limits run out because of scheduled tasks and bots? It counts
+  Claude runs per day, finds the biggest eaters and moves routine work to scripts and free models
+  (Gemini, Gemma, Groq, Cloudflare Workers AI), keeping judgement work on Claude.
+  [SKILL.md](.claude/skills/routine-limit-saver/SKILL.md). Install:
+
+  ```bash
+  mkdir -p ~/.claude/skills/routine-limit-saver
+  curl -sL https://raw.githubusercontent.com/Mrmorningstar88/claude/claude/sweet-feynman-fi168f/.claude/skills/routine-limit-saver/SKILL.md \
+    -o ~/.claude/skills/routine-limit-saver/SKILL.md
+  ```
+
